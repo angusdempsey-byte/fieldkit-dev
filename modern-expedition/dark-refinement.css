@@ -40,3 +40,14 @@ body:not(.light) .modern-workspace{background:linear-gradient(135deg,#223a36,#1c
 .modern-trip-actions .btn{padding:8px 11px;font-size:13px}
 .modern-review-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 @media(max-width:650px){.modern-trip-actions .toolbar{align-items:flex-start}.modern-trip-actions .row{width:100%}}
+
+/* Vehicle photo gallery in Garage */
+.vehicle-photo-block{margin:0 0 16px}
+.vehicle-photo,.vehicle-photo-placeholder{display:block;width:100%;height:clamp(180px,25vw,300px);border-radius:12px;object-fit:cover;object-position:center;background:#142123;border:1px solid var(--line)}
+.vehicle-photo-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--muted)}
+.vehicle-photo-placeholder span:first-child{font-size:42px}
+.vehicle-photo-actions{display:flex;align-items:center;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+.vehicle-photo-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.vehicle-photo-label{display:inline-flex;align-items:center;cursor:pointer;padding:9px 13px}
+.vehicle-photo-input:focus-visible+.vehicle-photo-label{outline:2px solid var(--accent)}
+body.light .vehicle-photo-placeholder{background:#e8efe8}
