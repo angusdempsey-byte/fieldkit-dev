@@ -24,16 +24,15 @@
   const main=document.getElementById('main'),l=life(t),locked=l.state==='completed';
   const header=document.createElement('section');header.className='card modern-workspace';
   header.innerHTML='<div class="toolbar"><div><small>EXPEDITION WORKSPACE</small><h2>'+E(t.name)+'</h2><p class="muted">'+E(t.destination||'Destination not specified')+' · '+E(t.start||'Dates pending')+' → '+E(t.end||'Dates pending')+'</p></div><span class="pill">'+E(l.state.toUpperCase())+'</span></div>'+
+   '<div class="field modern-trip-picker"><label for="modern-active-trip">Active trips</label><div class="row"><select id="modern-active-trip" aria-label="Select active trip" style="flex:1;min-width:180px">'+state.trips.filter(x=>!x.archive?.isArchived&&life(x).state!=='completed').map(x=>'<option value="'+E(x.id)+'" '+(x.id===t.id?'selected':'')+'>'+E(x.name)+(x.destination?' — '+E(x.destination):'')+'</option>').join('')+(state.trips.some(x=>x.id===t.id&&(x.archive?.isArchived||life(x).state==='completed'))?'<option value="'+E(t.id)+'" selected>'+E(t.name)+' (historical)</option>':'')+'</select><button class="btn secondary" id="modern-new-trip">+ New trip</button></div></div>'+
    '<div class="grid two"><div><strong>Trip preparation</strong><p class="muted">'+(t.checks?Object.values(t.checks).filter(Boolean).length:0)+' checklist items ticked</p></div><div><strong>Equipment linked</strong><p class="muted">'+(t.loadout||[]).filter(g=>g.inventoryItemId).length+' inventory records</p></div></div>'+
    '<div class="tabs">'+['Overview','Route','Navigation','Checklist','Loadout'].map(x=>'<button class="'+(state.tripTab===x?'active':'')+'" data-workspace-tab="'+x+'">'+x+'</button>').join('')+'</div>'+
    (locked?'<p class="muted"><strong>Completed trip:</strong> historical record locked. Reopen to edit. Navigation and trip selectors remain available.</p>':'');
   main.prepend(header);
-  // The Modern Expedition header is the single trip workspace navigation.
-  // Keep the trip selector and its controls; hide only duplicate title and tab bar.
-  const oldToolbar=[...main.querySelectorAll(':scope > .toolbar')].find(el=>el!==header&&el.textContent.includes('Trip planner'));
-  if(oldToolbar)oldToolbar.hidden=true;
-  const legacyTabs=[...main.querySelectorAll(':scope > .tabs')].find(el=>!el.closest('.modern-workspace'));
-  if(legacyTabs)legacyTabs.hidden=true;
+  // Remove the legacy title, trip selector and duplicate tabs from this render.
+  // The single workspace header owns trip selection and navigation.
+  [...main.children].filter(el=>el!==header&&el.matches('.toolbar,.tabs')).forEach(el=>el.remove());
+  [...main.children].filter(el=>el!==header&&el.matches('.field')&&el.querySelector('select[onchange*="state.tripId"]')).forEach(el=>el.remove());
   if(locked){
    const controls=main.querySelectorAll('input,select,textarea,button');
    controls.forEach(el=>{
@@ -60,7 +59,9 @@
   main.prepend(box);
  }
  render=function(){oldRender();workspace();gear();recovery()};
+ document.addEventListener('change',ev=>{if(ev.target.id==='modern-active-trip'){if(state.tripTab==='Overview'&&!readonly())captureTripOverview();state.tripId=ev.target.value;state.tripTab='Overview';render()}});
  document.addEventListener('click',async ev=>{
+  if(ev.target.id==='modern-new-trip'){if(state.tripTab==='Overview'&&!readonly())captureTripOverview();addTrip();return}
   const tab=ev.target.closest('[data-workspace-tab]');
   if(tab){if(state.tripTab==='Overview'&&!readonly())captureTripOverview();state.tripTab=tab.dataset.workspaceTab;render();return}
   if(ev.target.id==='me-validate-data'){
