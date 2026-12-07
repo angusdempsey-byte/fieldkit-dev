@@ -34,3 +34,9 @@ window.fkRemoveVehiclePhoto=function(id){
  if(!vehicle||!vehicle.photoDataUrl||!confirm('Remove this vehicle photo?'))return;
  delete vehicle.photoDataUrl;render();
 };
+window.fkToggleVehiclePhotoDisplay=function(id){
+ const vehicle=state.vehicles.find(v=>v.id===id);
+ if(!vehicle||!vehicle.photoDataUrl)return;
+ vehicle.photoDisplay=vehicle.photoDisplay==='background'?'thumbnail':'background';
+ render();
+};
