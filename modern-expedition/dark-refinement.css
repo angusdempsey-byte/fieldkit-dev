@@ -62,3 +62,15 @@ body.light .vehicle-photo-placeholder{background:#e8efe8}
 .garage-details-layout .vehicle-photo-block p{font-size:11px;line-height:1.4}
 @media(max-width:680px){.garage-details-layout{grid-template-columns:minmax(0,1fr) 120px;gap:10px}.garage-details-layout .garage-specs .grid.two{grid-template-columns:1fr}.garage-details-layout .vehicle-photo,.garage-details-layout .vehicle-photo-placeholder{max-height:135px}.garage-details-layout .vehicle-photo-placeholder span:first-child{font-size:26px}.garage-details-layout .vehicle-photo-placeholder span:last-child{font-size:11px;text-align:center}.garage-details-layout .vehicle-photo-actions{flex-direction:column;align-items:stretch}.garage-details-layout .vehicle-photo-label,.garage-details-layout .vehicle-photo-actions .btn{text-align:center;justify-content:center}}
 @media(max-width:380px){.garage-details-layout{grid-template-columns:minmax(0,1fr) 105px;gap:8px}}
+
+/* Vehicle info banner can use the uploaded photo without obscuring the form fields. */
+.garage-vehicle-summary{position:relative;isolation:isolate;border-radius:12px;padding:12px 14px;margin:-4px -4px 12px;overflow:hidden}
+.garage-vehicle-summary.has-photo-background{background-image:linear-gradient(90deg,rgba(9,19,21,.94),rgba(9,19,21,.78) 56%,rgba(9,19,21,.34)),var(--vehicle-photo-url);background-size:cover;background-position:center 45%;border:1px solid #3a4f4b;min-height:115px;display:flex;flex-direction:column;justify-content:center}
+.garage-vehicle-summary.has-photo-background strong{color:#f5faf7;text-shadow:0 1px 4px #000a}
+.garage-vehicle-summary.has-photo-background .muted{color:#e1eae5}
+.garage-vehicle-summary.has-photo-background .pill{background:#142423c9;color:#e5f5eb}
+.garage-background-mode{grid-template-columns:minmax(0,1fr) minmax(155px,23%)}
+.garage-background-mode .vehicle-photo-area{display:none}
+.garage-background-mode .vehicle-photo-block{align-self:start}
+.garage-background-mode .vehicle-photo-actions{margin-top:0}
+@media(max-width:680px){.garage-vehicle-summary.has-photo-background{min-height:105px}.garage-background-mode{grid-template-columns:minmax(0,1fr)}.garage-background-mode .vehicle-photo-actions{flex-direction:row}.garage-background-mode .vehicle-photo-block p{margin-bottom:0}}
