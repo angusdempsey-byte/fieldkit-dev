@@ -27,12 +27,7 @@ function mount(){
   const archived=state.trips.filter(x=>archive(x).isArchived);
   if(archived.length){const list=document.createElement('section');list.className='card';list.innerHTML='<h3>Archived trips</h3>'+archived.map(x=>'<p>'+safe(x.name)+' · '+safe(life(x).state)+' '+btn('Open','open:'+safe(x.id))+'</p>').join('');main.append(list)}
  }
- if(state.page==='Equipment'){
-  const panel=document.createElement('section');panel.className='card';
-  panel.innerHTML='<h2>Inventory condition and placement</h2><p class="muted">Condition is manually assessed; unassessed equipment is Not Checked. Placement distinguishes installed and packable equipment.</p>'+
-  state.equipment.map(e=>'<div class="item"><strong>'+safe(e.name)+'</strong><div class="grid two"><label>Condition<select data-condition="'+safe(e.id)+'">'+conditions.map(c=>'<option '+((e.condition||'Not Checked')===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label><label>Placement<select data-placement="'+safe(e.id)+'">'+['Packable','Installed in vehicle','Stored at home'].map(c=>'<option '+((e.placementType||'Packable')===c?'selected':'')+'>'+c+'</option>').join('')+'</select></label></div></div>').join('');
-  main.prepend(panel);
- }
+
 }
 render=function(){oldRender();mount()};
 document.addEventListener('click',function(ev){
