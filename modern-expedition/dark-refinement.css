@@ -31,3 +31,12 @@ body:not(.light) .muted,body:not(.light) small{color:#adbfba}
 body:not(.light) hr{border:0;border-top:1px solid #354549;margin:20px 0}
 body:not(.light) .modern-workspace{background:linear-gradient(135deg,#223a36,#1c292b)}
 @media(max-width:760px){body:not(.light) .shell{padding:10px}body:not(.light) .main{padding:13px}body:not(.light) .card{padding:14px}}
+
+/* Slim trip-management footer */
+.modern-trip-actions{margin-top:22px;padding:15px 18px!important}
+.modern-trip-actions h3{font-size:16px;margin:0 0 4px}
+.modern-trip-actions p{margin:4px 0;font-size:13px}
+.modern-trip-actions .row{gap:7px}
+.modern-trip-actions .btn{padding:8px 11px;font-size:13px}
+.modern-review-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:650px){.modern-trip-actions .toolbar{align-items:flex-start}.modern-trip-actions .row{width:100%}}
