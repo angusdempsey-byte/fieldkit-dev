@@ -61,14 +61,6 @@
   const broken=(t.loadout||[]).filter(g=>g.unresolvedInventory);
   if(broken.length){const warning=document.createElement('section');warning.className='card';warning.innerHTML='<h3>Inventory links need attention</h3><p class="muted">'+broken.length+' loadout items reference inventory records that no longer exist. Historical loadout values have been preserved; reconnect or remove them manually.</p>';main.prepend(warning)}
  }
- function gear(){
-  if(state.page!=='Equipment')return;
-  const main=document.getElementById('main');const box=document.createElement('section');box.className='card';
-  const linked=new Map();state.trips.forEach(t=>(t.loadout||[]).forEach(g=>{if(g.inventoryItemId){const a=linked.get(g.inventoryItemId)||[];a.push(t.name);linked.set(g.inventoryItemId,a)}}));
-  box.innerHTML='<h2>My Inventory — linked records</h2><p class="muted">Stable item IDs connect inventory to trip loadouts. Renaming or changing a weight updates the active planning reference. Completed trip snapshots retain their original values.</p>'+
-   state.equipment.map(e=>'<div class="item"><strong>'+E(e.name)+'</strong><p class="muted">ID: '+E(e.id)+' · '+E(e.condition||'Not Checked')+' · '+E(e.placementType||'Packable')+' · Used by '+(linked.get(e.id)||[]).length+' trip(s)</p></div>').join('');
-  main.prepend(box);
- }
  function recovery(){
   if(state.page!=='Settings')return;
   const main=document.getElementById('main'),box=document.createElement('section');box.className='card';
@@ -76,7 +68,7 @@
   '<button class="btn secondary" id="me-preview-snapshots">Preview local snapshots</button> <button class="btn secondary" id="me-validate-data">Validate current data</button><div id="me-recovery-report" style="white-space:pre-wrap;margin-top:12px"></div>';
   main.prepend(box);
  }
- render=function(){oldRender();workspace();gear();recovery()};
+ render=function(){oldRender();workspace();recovery()};
  document.addEventListener('change',ev=>{if(ev.target.id==='modern-active-trip'){if(state.tripTab==='Overview'&&!readonly())captureTripOverview();state.tripId=ev.target.value;state.tripTab='Overview';render()}});
  document.addEventListener('click',async ev=>{
   if(ev.target.id==='modern-new-trip'){if(state.tripTab==='Overview'&&!readonly())captureTripOverview();addTrip();return}
