@@ -26,7 +26,7 @@
   header.innerHTML='<div class="toolbar"><div><small>EXPEDITION WORKSPACE</small><h2>'+E(t.name)+'</h2><p class="muted">'+E(t.destination||'Destination not specified')+' · '+E(t.start||'Dates pending')+' → '+E(t.end||'Dates pending')+'</p></div><span class="pill">'+E(l.state.toUpperCase())+'</span></div>'+
    '<div class="field modern-trip-picker"><label for="modern-active-trip">Active trips</label><div class="row"><select id="modern-active-trip" aria-label="Select active trip" style="flex:1;min-width:180px">'+state.trips.filter(x=>!x.archive?.isArchived&&life(x).state!=='completed').map(x=>'<option value="'+E(x.id)+'" '+(x.id===t.id?'selected':'')+'>'+E(x.name)+(x.destination?' — '+E(x.destination):'')+'</option>').join('')+(state.trips.some(x=>x.id===t.id&&(x.archive?.isArchived||life(x).state==='completed'))?'<option value="'+E(t.id)+'" selected>'+E(t.name)+' (historical)</option>':'')+'</select><button class="btn secondary" id="modern-new-trip">+ New trip</button></div></div>'+
    '<div class="grid two"><div><strong>Trip preparation</strong><p class="muted">'+(t.checks?Object.values(t.checks).filter(Boolean).length:0)+' checklist items ticked</p></div><div><strong>Equipment linked</strong><p class="muted">'+(t.loadout||[]).filter(g=>g.inventoryItemId).length+' inventory records</p></div></div>'+
-   '<div class="tabs">'+['Overview','Route','Navigation','Checklist','Loadout'].map(x=>'<button class="'+(state.tripTab===x?'active':'')+'" data-workspace-tab="'+x+'">'+x+'</button>').join('')+'</div>'+
+   '<div class="tabs">'+['Overview','Route','Navigation','Loadout','Checklist'].map(x=>'<button class="'+(state.tripTab===x?'active':'')+'" data-workspace-tab="'+x+'">'+x+'</button>').join('')+'</div>'+
    (locked?'<p class="muted"><strong>Completed trip:</strong> historical record locked. Reopen to edit. Navigation and trip selectors remain available.</p>':'');
   main.prepend(header);
   // Remove the legacy title, trip selector and duplicate tabs from this render.
@@ -39,6 +39,24 @@
     if(el.closest('.modern-workspace')||el.dataset.modern||el.dataset.workspaceTab||el.closest('#nav'))return;
     if(el.matches('input,textarea,select,button'))el.disabled=true;
    });
+  }
+  // Compact trip-management controls belong after the working content, not in the header.
+  if(state.tripTab==='Checklist'||state.tripTab==='Loadout'){
+   const a=t.archive||{isArchived:false};
+   const reviewed=t.departureReview;
+   const signature=JSON.stringify([t.vehicleId,t.start,t.end,t.checks,t.loadout,state.equipment.map(e=>[e.id,e.condition])]);
+   const panel=document.createElement('section');
+   panel.className='card modern-trip-actions';
+   panel.innerHTML='<div class="toolbar"><div><h3>Trip management</h3><p class="muted">Status: <strong>'+E(l.state.toUpperCase())+'</strong> · '+(a.isArchived?'Archived':'Active')+'</p></div><div class="row">'+
+    (l.state==='planning'?'<button class="btn secondary" data-modern="start">Start trip</button>':'')+
+    (l.state==='underway'?'<button class="btn secondary" data-modern="complete">Complete trip</button>':'')+
+    (l.state==='completed'?'<button class="btn secondary" data-modern="reopen">Reopen trip</button>':'')+
+    (l.state!=='planning'?'<button class="btn secondary" data-modern="planning">Return to planning</button>':'')+
+    '<button class="btn secondary" data-modern="archive">'+(a.isArchived?'Unarchive':'Archive')+'</button></div></div>'+
+    '<div class="toolbar modern-review-row"><div><strong>Departure review</strong><p class="muted">'+
+    (!reviewed?'Not yet completed':reviewed.signature!==signature?'Review outdated — trip details have changed':'Reviewed '+E(new Date(reviewed.at).toLocaleString('en-AU')))+
+    '</p></div><button class="btn secondary" data-modern="review">Run review</button></div>';
+   main.append(panel);
   }
   const broken=(t.loadout||[]).filter(g=>g.unresolvedInventory);
   if(broken.length){const warning=document.createElement('section');warning.className='card';warning.innerHTML='<h3>Inventory links need attention</h3><p class="muted">'+broken.length+' loadout items reference inventory records that no longer exist. Historical loadout values have been preserved; reconnect or remove them manually.</p>';main.prepend(warning)}
