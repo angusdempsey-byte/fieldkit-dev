@@ -1,15 +1,16 @@
 /* FIELDKIT v2.1.6 — offline navigation reliability.
    App shell only: no IndexedDB/localStorage modification. */
-const RELEASE='2.2.9-dev';
-const CACHE='fieldkit-shell-v2.2.9-dev';
-const PREFIX='fieldkit-shell-';
+const RELEASE='2.3.0-dev';
+const CACHE='fieldkit-dev-shell-v2.3.0-dev';
+const PREFIX='fieldkit-dev-shell-';
 const ROOT=new URL('./',self.registration.scope).href;
 const ENTRY=new URL('index.html',self.registration.scope).href;
 const MODULE=new URL('modern-expedition/data-foundation.mjs',self.registration.scope).href;
 const UI=new URL('modern-expedition/modern-ui.js',self.registration.scope).href;
 const WORKSPACE=new URL('modern-expedition/workspace-recovery.js',self.registration.scope).href;
 const DARK=new URL('modern-expedition/dark-refinement.css',self.registration.scope).href;
-const CORE=[ENTRY,ROOT,MODULE,UI,WORKSPACE,DARK];
+const PHOTOS=new URL('modern-expedition/vehicle-photos.js',self.registration.scope).href;
+const CORE=[ENTRY,ROOT,MODULE,UI,WORKSPACE,DARK,PHOTOS];
 const OPTIONAL=['manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','favicon.ico','version.json','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','icons/favicon-32.png','icons/favicon-16.png'].map(x=>new URL(x,self.registration.scope).href);
 const isGood=r=>r&&r.ok&&r.type!=='opaque';
 async function savedEntry(){
