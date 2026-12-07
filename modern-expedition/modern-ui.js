@@ -9,24 +9,7 @@ function btn(label,action){return '<button class="btn secondary" data-modern="'+
 function mount(){
  const main=document.getElementById('main');if(!main)return;
  document.querySelectorAll('#nav button').forEach(b=>{const a={'Dashboard':'Home','Equipment':'Gear','Settings':'More'};Object.keys(a).forEach(k=>{if(b.textContent.trim().endsWith(k))b.innerHTML=b.innerHTML.replace(k,a[k])})});
- if(state.page==='Trips'){
-  const t=state.trips.find(x=>x.id===state.tripId);if(!t)return;
-  const l=life(t),a=archive(t);
-  const signature=JSON.stringify([t.vehicleId,t.start,t.end,t.checks,t.loadout,state.equipment.map(e=>[e.id,e.condition])]);
-  const review=t.departureReview;
-  const panel=document.createElement('section');panel.className='card';
-  panel.innerHTML='<h2>Expedition management</h2><p><strong>'+safe(l.state.toUpperCase())+'</strong> · '+(a.isArchived?'Archived':'Active')+'</p>'+
-  '<p class="muted">Actual start: '+safe(l.actualStartAt||'Not started')+' · Actual completion: '+safe(l.actualEndAt||'Not completed')+'</p>'+
-  (l.state==='planning'?btn('Start trip','start'):'')+(l.state==='underway'?btn('Complete trip','complete'):'')+
-  (l.state==='completed'?btn('Reopen for editing','reopen'):'')+(l.state!=='planning'?btn('Return to planning','planning'):'')+
-  btn(a.isArchived?'Unarchive':'Archive','archive')+
-  '<hr><h3>Departure review</h3><p class="muted">'+(!review?'Not reviewed':review.signature===signature?'Current · '+safe(review.at):'Outdated — trip details changed')+'</p>'+
-  btn('Run departure review','review')+
-  '<p class="muted">Advisory only. This does not certify vehicle, equipment or trip safety.</p>';
-  main.prepend(panel);
-  const archived=state.trips.filter(x=>archive(x).isArchived);
-  if(archived.length){const list=document.createElement('section');list.className='card';list.innerHTML='<h3>Archived trips</h3>'+archived.map(x=>'<p>'+safe(x.name)+' · '+safe(life(x).state)+' '+btn('Open','open:'+safe(x.id))+'</p>').join('');main.append(list)}
- }
+
 
 }
 render=function(){oldRender();mount()};
