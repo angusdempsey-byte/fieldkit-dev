@@ -28,6 +28,12 @@
    '<div class="tabs">'+['Overview','Route','Navigation','Checklist','Loadout'].map(x=>'<button class="'+(state.tripTab===x?'active':'')+'" data-workspace-tab="'+x+'">'+x+'</button>').join('')+'</div>'+
    (locked?'<p class="muted"><strong>Completed trip:</strong> historical record locked. Reopen to edit. Navigation and trip selectors remain available.</p>':'');
   main.prepend(header);
+  // The Modern Expedition header is the single trip workspace navigation.
+  // Keep the trip selector and its controls; hide only duplicate title and tab bar.
+  const oldToolbar=[...main.querySelectorAll(':scope > .toolbar')].find(el=>el!==header&&el.textContent.includes('Trip planner'));
+  if(oldToolbar)oldToolbar.hidden=true;
+  const legacyTabs=[...main.querySelectorAll(':scope > .tabs')].find(el=>!el.closest('.modern-workspace'));
+  if(legacyTabs)legacyTabs.hidden=true;
   if(locked){
    const controls=main.querySelectorAll('input,select,textarea,button');
    controls.forEach(el=>{
