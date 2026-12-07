@@ -90,9 +90,7 @@ body.light .vehicle-photo-placeholder{background:#e8efe8}
 @media(max-width:680px){.garage-vehicle-card>.garage-details-layout{grid-template-columns:minmax(0,1fr)}.garage-vehicle-card .vehicle-photo-area{max-width:320px}.garage-summary-actions{width:auto}.garage-vehicle-summary .toolbar>strong{min-width:100%}}
 
 /* FIELDKIT landscape appearance gallery */
-body.fk-landscape:not(.light){background:var(--bg)!important}
-body.fk-landscape:not(.light)::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:var(--fk-landscape-image);background-size:cover;background-position:center;background-repeat:no-repeat}
-body.fk-landscape:not(.light)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(8,17,18,var(--fk-landscape-shade,.76))}
+body.fk-landscape:not(.light){background-color:#10191b!important;background-image:linear-gradient(rgba(8,17,18,var(--fk-landscape-shade,.76)),rgba(8,17,18,var(--fk-landscape-shade,.76))),var(--fk-landscape-image)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
 body.fk-landscape:not(.light) .nav,body.fk-landscape:not(.light) .main,body.fk-landscape:not(.light) .panel{background:rgba(16,27,29,.88);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 body.fk-landscape:not(.light) .card{background:rgba(27,40,43,.91)}
 .fk-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0 20px}
