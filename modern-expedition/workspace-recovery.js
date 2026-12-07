@@ -32,7 +32,7 @@
    const controls=main.querySelectorAll('input,select,textarea,button');
    controls.forEach(el=>{
     if(el.closest('.modern-workspace')||el.dataset.modern||el.dataset.workspaceTab||el.closest('#nav'))return;
-    if(el.matches('input,textarea')||el.closest('.field')||el.closest('.inventory-card')||el.getAttribute('onclick')?.match(/save|delete|remove|add|toggle|setCheck|pack|capture/i))el.disabled=true;
+    if(el.matches('input,textarea,select,button'))el.disabled=true;
    });
   }
   const broken=(t.loadout||[]).filter(g=>g.unresolvedInventory);
