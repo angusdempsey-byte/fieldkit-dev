@@ -37,6 +37,11 @@ window.fkRemoveVehiclePhoto=function(id){
 window.fkToggleVehiclePhotoDisplay=function(id){
  const vehicle=state.vehicles.find(v=>v.id===id);
  if(!vehicle||!vehicle.photoDataUrl)return;
+ // Preserve edits to the vehicle specification fields before rebuilding the card.
+ for(const [key,prefix] of [['tank','tank'],['gvm','gvm'],['kerb','kerb'],['consumption','econ'],['weighbridgeMass','weigh']]){
+  const input=document.getElementById(prefix+id);
+  if(input){const raw=input.value;vehicle[key]=raw===''?null:Math.max(0,Number(raw)||0)}
+ }
  vehicle.photoDisplay=vehicle.photoDisplay==='background'?'thumbnail':'background';
  render();
 };
