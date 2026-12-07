@@ -88,3 +88,19 @@ body.light .vehicle-photo-placeholder{background:#e8efe8}
 .garage-background-mode .vehicle-photo-block{display:flex;flex-direction:column;align-items:flex-start}
 .garage-background-mode .vehicle-photo-actions{margin-top:0}
 @media(max-width:680px){.garage-vehicle-card>.garage-details-layout{grid-template-columns:minmax(0,1fr)}.garage-vehicle-card .vehicle-photo-area{max-width:320px}.garage-summary-actions{width:auto}.garage-vehicle-summary .toolbar>strong{min-width:100%}}
+
+/* FIELDKIT landscape appearance gallery */
+body.fk-landscape:not(.light){background:var(--bg)!important}
+body.fk-landscape:not(.light)::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:var(--fk-landscape-image);background-size:cover;background-position:center;background-repeat:no-repeat}
+body.fk-landscape:not(.light)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(8,17,18,var(--fk-landscape-shade,.76))}
+body.fk-landscape:not(.light) .nav,body.fk-landscape:not(.light) .main,body.fk-landscape:not(.light) .panel{background:rgba(16,27,29,.88);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+body.fk-landscape:not(.light) .card{background:rgba(27,40,43,.91)}
+.fk-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0 20px}
+.fk-gallery-choice{min-width:0;display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;border:2px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:8px}
+.fk-gallery-choice.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.fk-gallery-choice strong{font-size:13px}
+.fk-gallery-choice small{font-size:11px;line-height:1.35}
+.fk-gallery-image{display:block;width:100%;height:108px;border-radius:8px;background:#172628;background-position:center;background-size:cover}
+.fk-gallery-choice:first-child .fk-gallery-image{background:linear-gradient(135deg,#10191b,#263a35)}
+.fk-appearance-settings input[type=range]{accent-color:var(--accent)}
+@media(prefers-reduced-transparency:reduce){body.fk-landscape:not(.light) .nav,body.fk-landscape:not(.light) .main{backdrop-filter:none;background:#152022}}
