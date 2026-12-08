@@ -109,3 +109,23 @@ body.fk-landscape.light .nav,body.fk-landscape.light .main,body.fk-landscape.lig
 body.fk-landscape.light .card{background:rgba(252,253,248,.93)}
 
 /* Light mode: reduce whitewash while retaining legibility within translucent panels. */
+
+/* Landscape mode: one slider controls the opacity of UI surfaces, not the artwork. */
+body.fk-landscape{--fk-ui-alpha:var(--fk-field-opacity,.85)}
+body.fk-landscape:not(.light){background-image:linear-gradient(rgba(8,17,18,var(--fk-landscape-shade,.30)),rgba(8,17,18,var(--fk-landscape-shade,.30))),var(--fk-landscape-image)!important}
+body.fk-landscape.light{background-image:linear-gradient(rgba(244,247,238,var(--fk-landscape-shade,.08)),rgba(244,247,238,var(--fk-landscape-shade,.08))),var(--fk-landscape-image)!important}
+body.fk-landscape:not(.light) :is(.nav,.main,.panel,.card,.item,.inventory-card,.fold,.foldbody,.fold>summary,.pill,.notice,.tabs button,.nav button.active,.nav button:hover,.fk-gallery-choice,input:not([type=checkbox]):not([type=range]),select,textarea){
+ background-color:rgba(20,32,32,var(--fk-ui-alpha))!important;
+ backdrop-filter:blur(3px);
+ -webkit-backdrop-filter:blur(3px);
+}
+body.fk-landscape.light :is(.nav,.main,.panel,.card,.item,.inventory-card,.fold,.foldbody,.fold>summary,.pill,.notice,.tabs button,.nav button.active,.nav button:hover,.fk-gallery-choice,input:not([type=checkbox]):not([type=range]),select,textarea){
+ background-color:rgba(250,252,246,var(--fk-ui-alpha))!important;
+ backdrop-filter:blur(3px);
+ -webkit-backdrop-filter:blur(3px);
+}
+body.fk-landscape .fk-gallery-image{background-color:#172628!important;background-size:cover}
+body.fk-landscape .garage-vehicle-summary.has-photo-background{background-color:transparent!important}
+body.fk-landscape .btn:not(.secondary),body.fk-landscape .tabs button.active{background-color:var(--accent)!important}
+body.fk-landscape :is(input,select,textarea){color:var(--text);border-color:var(--line)}
+@media(prefers-reduced-transparency:reduce){body.fk-landscape :is(.nav,.main,.panel,.card,.item,input,select,textarea){backdrop-filter:none;-webkit-backdrop-filter:none}}
