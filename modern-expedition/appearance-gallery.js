@@ -7,7 +7,7 @@ const defs=[
 {id:'ghost-gum',name:'Ghost Gum Highlands',desc:'Original ghost gum silhouette',file:'ghost-gum.webp'},
 {id:'deep-valley-trestle',name:'Deep Valley Trestle',desc:'Original timber trestle and fern forest',file:'deep-valley-trestle.webp'}
 ];
-const options=defs.map(d=>({...d,src:d.file?'./'+d.file:null,lightSrc:d.file?'./'+d.file.replace('.webp','-light.webp'):null}));
+const options=defs.map(d=>({...d,src:d.file?'./'+d.file:null,lightSrc:d.file?'./FIELDKIT-light-mode-exact-recolours/'+d.file.replace('.webp','-light.webp'):null}));
 function sceneSource(x){return x&&(state.dark?x.src:x.lightSrc)||null;}
 function prefs(){state.appearance=state.appearance||{background:'plain',darkness:76};return state.appearance}
 function apply(){const p=prefs(),chosen=options.find(x=>x.id===p.background)||options[0];document.body.classList.toggle('fk-landscape',!!chosen.src);document.body.style.setProperty('--fk-landscape-image',chosen.src?'url("'+new URL(sceneSource(chosen),document.baseURI).href+'")':'none');document.body.style.setProperty('--fk-landscape-shade',String(Math.min(.94,Math.max(.2,(Number(p.darkness)||76)/100))))}
