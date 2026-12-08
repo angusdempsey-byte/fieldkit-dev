@@ -295,7 +295,7 @@ async function verifyOfflineReady(){
 window.addEventListener('load',()=>setTimeout(verifyOfflineReady,1200));
 // FIELDKIT update monitor: network version probe + service worker lifecycle.
 // Never unregister a worker, clear browser data, or change user records.
-const FK_RELEASE='2.3.5';
+const FK_RELEASE='2.3.6';
 let fkRegistration=null;
 let fkReloading=false;
 let fkUpdateAvailable=false;
@@ -368,7 +368,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostn
  });
  window.addEventListener('online',fkCheckUpdates);
 }
-</script><script src="./modern-expedition/appearance-gallery.js?v=2350"></script><script src="./modern-expedition/vehicle-photos.js?v=2330"></script><script src="./modern-expedition/modern-ui.js?v=2250"></script><script src="./modern-expedition/workspace-recovery.js?v=2280"></script><script type="module">
+</script><script src="./modern-expedition/appearance-gallery.js?v=2360"></script><script src="./modern-expedition/vehicle-photos.js?v=2330"></script><script src="./modern-expedition/modern-ui.js?v=2250"></script><script src="./modern-expedition/workspace-recovery.js?v=2280"></script><script type="module">
 import {inspectLegacyState,prepareModernCandidate} from './modern-expedition/data-foundation.mjs';
 window.fkModernAudit = async function () {
   try {
