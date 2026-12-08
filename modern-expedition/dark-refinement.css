@@ -102,3 +102,8 @@ body.fk-landscape:not(.light) .card{background:rgba(27,40,43,.91)}
 .fk-gallery-choice:first-child .fk-gallery-image{background:linear-gradient(135deg,#10191b,#263a35)}
 .fk-appearance-settings input[type=range]{accent-color:var(--accent)}
 @media(prefers-reduced-transparency:reduce){body.fk-landscape:not(.light) .nav,body.fk-landscape:not(.light) .main{backdrop-filter:none;background:#152022}}
+
+/* Light mode uses the exact recoloured counterparts of the original landscapes. */
+body.fk-landscape.light{background-color:#edf1e8!important;background-image:linear-gradient(rgba(244,247,238,calc(var(--fk-landscape-shade,.76) * .65)),rgba(244,247,238,calc(var(--fk-landscape-shade,.76) * .65))),var(--fk-landscape-image)!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+body.fk-landscape.light .nav,body.fk-landscape.light .main,body.fk-landscape.light .panel{background:rgba(249,251,245,.89);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+body.fk-landscape.light .card{background:rgba(252,253,248,.93)}
