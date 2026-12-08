@@ -1,7 +1,7 @@
 /* FIELDKIT v2.1.6 — offline navigation reliability.
    App shell only: no IndexedDB/localStorage modification. */
-const RELEASE='2.3.13-dev';
-const CACHE='fieldkit-dev-shell-v2.3.13-dev';
+const RELEASE='2.3.14-dev';
+const CACHE='fieldkit-dev-shell-v2.3.14-dev';
 const PREFIX='fieldkit-dev-shell-';
 const ROOT=new URL('./',self.registration.scope).href;
 const ENTRY=new URL('index.html',self.registration.scope).href;
@@ -12,7 +12,7 @@ const DARK=new URL('modern-expedition/dark-refinement.css',self.registration.sco
 const PHOTOS=new URL('modern-expedition/vehicle-photos.js',self.registration.scope).href;
 const APPEARANCE=new URL('modern-expedition/appearance-gallery.js',self.registration.scope).href;
 const CORE=[ENTRY,ROOT,MODULE,UI,WORKSPACE,DARK,PHOTOS,APPEARANCE];
-const OPTIONAL=['PACKHORSE_branding_upload_package/packhorse-logo-wide.png','PACKHORSE_branding_upload_package/apple-touch-icon.png','PACKHORSE_branding_upload_package/icon-192.png','PACKHORSE_branding_upload_package/icon-512.png','PACKHORSE_branding_upload_package/favicon.ico','PACKHORSE_branding_upload_package/favicon-32.png','PACKHORSE_branding_upload_package/favicon-16.png','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','favicon.ico','version.json','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','icons/favicon-32.png','icons/favicon-16.png','high-country.webp','rocky-creek.webp','misty-eucalypt.webp','ghost-gum.webp','deep-valley-trestle.webp','FIELDKIT-light-mode-exact-recolours/high-country-light.webp','FIELDKIT-light-mode-exact-recolours/rocky-creek-light.webp','FIELDKIT-light-mode-exact-recolours/misty-eucalypt-light.webp','FIELDKIT-light-mode-exact-recolours/ghost-gum-light.webp','FIELDKIT-light-mode-exact-recolours/deep-valley-trestle-light.webp'].map(x=>new URL(x,self.registration.scope).href);
+const OPTIONAL=['packhorse-header-logo.png','PACKHORSE_branding_upload_package/apple-touch-icon.png','PACKHORSE_branding_upload_package/icon-192.png','PACKHORSE_branding_upload_package/icon-512.png','PACKHORSE_branding_upload_package/favicon.ico','PACKHORSE_branding_upload_package/favicon-32.png','PACKHORSE_branding_upload_package/favicon-16.png','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','favicon.ico','version.json','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','icons/favicon-32.png','icons/favicon-16.png','high-country.webp','rocky-creek.webp','misty-eucalypt.webp','ghost-gum.webp','deep-valley-trestle.webp','FIELDKIT-light-mode-exact-recolours/high-country-light.webp','FIELDKIT-light-mode-exact-recolours/rocky-creek-light.webp','FIELDKIT-light-mode-exact-recolours/misty-eucalypt-light.webp','FIELDKIT-light-mode-exact-recolours/ghost-gum-light.webp','FIELDKIT-light-mode-exact-recolours/deep-valley-trestle-light.webp'].map(x=>new URL(x,self.registration.scope).href);
 const isGood=r=>r&&r.ok&&r.type!=='opaque';
 async function savedEntry(){
  const current=await caches.open(CACHE);
