@@ -1,7 +1,7 @@
 /* FIELDKIT v2.1.6 — offline navigation reliability.
    App shell only: no IndexedDB/localStorage modification. */
-const RELEASE='2.3.16-dev';
-const CACHE='fieldkit-dev-shell-v2.3.16-dev';
+const RELEASE='2.3.17-dev';
+const CACHE='fieldkit-dev-shell-v2.3.17-dev';
 const PREFIX='fieldkit-dev-shell-';
 const ROOT=new URL('./',self.registration.scope).href;
 const ENTRY=new URL('index.html',self.registration.scope).href;
