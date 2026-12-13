@@ -175,7 +175,7 @@ const categorySections=groups.map(category=>{
  return `<details class="fold" ${categoryOpen[key]!==false?'open':''} ontoggle="loadoutCategoryChanged('${encodeURIComponent(key)}',this.open)"><summary><span>${esc(category)} <span class="pill">${entries.length} items</span></span></summary><div class="foldbody">${content}</div></details>`;
 }).join('');
 return `<div class="toolbar"><div><h2>Trip equipment loadout</h2><p class="muted">Choose equipment, build My Loadout, then tick it off while packing. The general preparation checklist is separate.</p></div></div>
-<div class="tabs"><button class="${view==='Suggested'?'active':''}" onclick="current().loadoutView='Suggested';render()">Suggested (${t.loadout.filter(g=>!loadoutAccepted(g)).length})</button><button class="${view==='Mine'?'active':''}" onclick="current().loadoutView='Mine';render()">My Loadout (${t.loadout.filter(loadoutAccepted).length})</button><button class="${view==='Pack'?'active':''}" onclick="current().loadoutView='Pack';render()">Packing (${done}/${required})</button></div>
+<div class="tabs fk-loadout-view-tabs" role="group" aria-label="Loadout views"><button class="${view==='Suggested'?'active':''}" onclick="current().loadoutView='Suggested';render()">Suggested (${t.loadout.filter(g=>!loadoutAccepted(g)).length})</button><button class="${view==='Mine'?'active':''}" onclick="current().loadoutView='Mine';render()">My Loadout (${t.loadout.filter(loadoutAccepted).length})</button><button class="${view==='Pack'?'active':''}" onclick="current().loadoutView='Pack';render()">Packing (${done}/${required})</button></div>
 <div class="notice">${t.loadout.filter(loadoutAccepted).length} selected items · ${t.loadout.filter(g=>loadoutAccepted(g)&&isFitted(g)).length} vehicle-fitted · ${packable(t).reduce((a,g)=>a+num(g.packed),0)} units packed · ${fmt(known)} kg of known packed weight · ${unknown} unknown unit weights.</div>
 ${view!=='Pack'?`
 ${view==='Suggested'?'<p class="muted">Add recommended items from the categories below.</p>':'<p class="muted">Selected gear grouped by category.</p>'}
@@ -320,7 +320,7 @@ async function verifyOfflineReady(){
 window.addEventListener('load',()=>setTimeout(verifyOfflineReady,1200));
 // FIELDKIT update monitor: network version probe + service worker lifecycle.
 // Never unregister a worker, clear browser data, or change user records.
-const FK_RELEASE='2.3.18';
+const FK_RELEASE='2.3.19';
 let fkRegistration=null;
 let fkReloading=false;
 let fkUpdateAvailable=false;
