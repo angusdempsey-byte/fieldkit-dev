@@ -31,7 +31,7 @@
   main.prepend(header);
   // Remove the legacy title, trip selector and duplicate tabs from this render.
   // The single workspace header owns trip selection and navigation.
-  [...main.children].filter(el=>el!==header&&el.matches('.toolbar,.tabs')).forEach(el=>el.remove());
+  [...main.children].filter(el=>el!==header&&(el.matches('.toolbar')||el.matches('.tabs:not(.fk-loadout-view-tabs)'))).forEach(el=>el.remove());
   [...main.children].filter(el=>el!==header&&el.matches('.field')&&el.querySelector('select[onchange*="state.tripId"]')).forEach(el=>el.remove());
   if(locked){
    const controls=main.querySelectorAll('input,select,textarea,button');
