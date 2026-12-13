@@ -129,3 +129,9 @@ body.fk-landscape .garage-vehicle-summary.has-photo-background{background-color:
 body.fk-landscape .btn:not(.secondary),body.fk-landscape .tabs button.active{background-color:var(--accent)!important}
 body.fk-landscape :is(input,select,textarea){color:var(--text);border-color:var(--line)}
 @media(prefers-reduced-transparency:reduce){body.fk-landscape :is(.nav,.main,.panel,.card,.item,input,select,textarea){backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Make all three loadout modes unmissable and usable on narrow iPad/iPhone layouts. */
+.fk-loadout-view-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 18px;position:relative;z-index:1}
+.fk-loadout-view-tabs>button{display:block!important;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;font-weight:700;min-height:48px;padding:10px 6px}
+.fk-loadout-view-tabs>button.active{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:420px){.fk-loadout-view-tabs{gap:5px}.fk-loadout-view-tabs>button{font-size:12px;padding:9px 3px}}
