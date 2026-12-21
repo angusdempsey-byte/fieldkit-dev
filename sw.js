@@ -1,18 +1,19 @@
 /* FIELDKIT v2.1.6 — offline navigation reliability.
    App shell only: no IndexedDB/localStorage modification. */
-const RELEASE='2.3.22-dev';
-const CACHE='fieldkit-dev-shell-v2.3.22-dev';
+const RELEASE='2.3.23-dev';
+const CACHE='fieldkit-dev-shell-v2.3.23-dev';
 const PREFIX='fieldkit-dev-shell-';
 const ROOT=new URL('./',self.registration.scope).href;
 const ENTRY=new URL('index.html',self.registration.scope).href;
 const MODULE=new URL('modern-expedition/data-foundation.mjs',self.registration.scope).href;
-const LOADOUT=new URL('modern-expedition/loadout-view.js',self.registration.scope).href;
-const UI=new URL('modern-expedition/modern-ui.js',self.registration.scope).href;
-const WORKSPACE=new URL('modern-expedition/workspace-recovery.js',self.registration.scope).href;
-const DARK=new URL('modern-expedition/dark-refinement.css',self.registration.scope).href;
-const PHOTOS=new URL('modern-expedition/vehicle-photos.js',self.registration.scope).href;
-const APPEARANCE=new URL('modern-expedition/appearance-gallery.js',self.registration.scope).href;
-const CORE=[ENTRY,ROOT,MODULE,LOADOUT,UI,WORKSPACE,DARK,PHOTOS,APPEARANCE];
+const LOADOUT=new URL('modern-expedition/loadout-view.js?v=23230',self.registration.scope).href;
+const FOOD=new URL('modern-expedition/pantry-sharing.js?v=23230',self.registration.scope).href;
+const UI=new URL('modern-expedition/modern-ui.js?v=2316',self.registration.scope).href;
+const WORKSPACE=new URL('modern-expedition/workspace-recovery.js?v=23210',self.registration.scope).href;
+const DARK=new URL('modern-expedition/dark-refinement.css?v=23190',self.registration.scope).href;
+const PHOTOS=new URL('modern-expedition/vehicle-photos.js?v=2330',self.registration.scope).href;
+const APPEARANCE=new URL('modern-expedition/appearance-gallery.js?v=23120',self.registration.scope).href;
+const CORE=[ENTRY,ROOT,MODULE,LOADOUT,FOOD,UI,WORKSPACE,DARK,PHOTOS,APPEARANCE];
 const OPTIONAL=['packhorse-header-logo.png','PACKHORSE_branding_upload_package/apple-touch-icon.png','PACKHORSE_branding_upload_package/icon-192.png','PACKHORSE_branding_upload_package/icon-512.png','PACKHORSE_branding_upload_package/favicon.ico','PACKHORSE_branding_upload_package/favicon-32.png','PACKHORSE_branding_upload_package/favicon-16.png','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png','favicon.ico','version.json','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','icons/favicon-32.png','icons/favicon-16.png','high-country.webp','rocky-creek.webp','misty-eucalypt.webp','ghost-gum.webp','deep-valley-trestle.webp','FIELDKIT-light-mode-exact-recolours/high-country-light.webp','FIELDKIT-light-mode-exact-recolours/rocky-creek-light.webp','FIELDKIT-light-mode-exact-recolours/misty-eucalypt-light.webp','FIELDKIT-light-mode-exact-recolours/ghost-gum-light.webp','FIELDKIT-light-mode-exact-recolours/deep-valley-trestle-light.webp'].map(x=>new URL(x,self.registration.scope).href);
 const isGood=r=>r&&r.ok&&r.type!=='opaque';
 async function savedEntry(){
@@ -30,15 +31,14 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  // The HTML entry is the only critical download. A missing icon cannot block installation.
  const response=await fetch(ENTRY,{cache:'reload'});
- if(!isGood(response))throw Error('FIELDKIT offline entry download failed');
+ if(!isGood(response)||!(await response.clone().text()).includes("const FK_RELEASE='2.3.23'"))throw Error('FIELDKIT offline entry download failed or release not yet available');
  await cache.put(ENTRY,response.clone());
  await cache.put(ROOT,response.clone());
- const moduleResponse=await fetch(MODULE,{cache:'reload'});
- if(!isGood(moduleResponse))throw Error('FIELDKIT Modern Expedition module download failed');
- await cache.put(MODULE,moduleResponse.clone());
- const loadoutResponse=await fetch(LOADOUT,{cache:'reload'});
- if(!isGood(loadoutResponse))throw Error('FIELDKIT Loadout view download failed');
- await cache.put(LOADOUT,loadoutResponse.clone());
+ // All functionality scripts and CSS must be present before activating this shell.
+ await Promise.all(CORE.filter(url=>url!==ENTRY&&url!==ROOT).map(async url=>{
+  const r=await fetch(url,{cache:'reload'});if(!isGood(r))throw Error('Offline core download failed: '+url);
+  await cache.put(url,r);
+ }));
  // Optional files are best-effort; failures must not discard a working app shell.
  await Promise.allSettled(OPTIONAL.map(async url=>{
   const r=await fetch(url,{cache:'reload'});
@@ -68,7 +68,7 @@ self.addEventListener('fetch',event=>{
     try{response=await fetch(request,{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}
     if(isGood(response)){
      // Cache navigation HTML only for the app's own canonical entry URLs.
-     if(url.pathname===new URL(ROOT).pathname||url.pathname===new URL(ENTRY).pathname){
+     if((url.pathname===new URL(ROOT).pathname||url.pathname===new URL(ENTRY).pathname)&&(await response.clone().text()).includes("const FK_RELEASE='2.3.23'")){
       const cache=await caches.open(CACHE);
       await cache.put(ENTRY,response.clone());
       await cache.put(ROOT,response.clone());
@@ -83,11 +83,9 @@ self.addEventListener('fetch',event=>{
   event.respondWith(fetch(request,{cache:'no-store'}).catch(async()=>await (await caches.open(CACHE)).match(url.href)||new Response('{}',{headers:{'Content-Type':'application/json'}})));
   return;
  }
- if(url.pathname===new URL(MODULE).pathname||url.pathname===new URL(LOADOUT).pathname){
+ if(CORE.includes(url.href)&&url.href!==ENTRY&&url.href!==ROOT){
   event.respondWith((async()=>{
-   const resource=url.pathname===new URL(MODULE).pathname?MODULE:LOADOUT;
-   const cached=await (await caches.open(CACHE)).match(resource);
-   if(cached)return cached;
+   const hit=await (await caches.open(CACHE)).match(url.href);if(hit)return hit;
    try{return await fetch(request)}catch(_){return new Response('Module unavailable offline',{status:503})}
   })());return;
  }
@@ -111,3 +109,4 @@ self.addEventListener('message',event=>{
   event.ports?.[0]?.postMessage(data);
  })());
 });
+
